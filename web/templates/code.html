@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block heading %}Подтверждение входа{% endblock %}
+{% block content %}
+<div class="card">
+  <p>Мы отправили код {% if channel == 'push' %}push-уведомлением на ваше доверенное устройство{% else %}в SMS на ваш номер телефона{% endif %}.</p>
+  {% if state.status == 'delivered' %}<p class="ok-text small">Код доставлен{% if state.channel == 'sms' %} через SMS{% endif %}</p>{% endif %}
+  <form method="post" class="form">
+    <label>Код из уведомления<input name="code" inputmode="numeric" maxlength="6" class="code" autofocus required></label>
+    <button class="btn primary">Подтвердить</button>
+  </form>
+  <form method="post" action="{{ url_for('resend') }}"><button class="btn link">Отправить код ещё раз</button></form>
+  <p class="muted small">Код действует 5 минут. После 5 неверных попыток вход блокируется на 15 минут.</p>
+</div>
+{% endblock %}

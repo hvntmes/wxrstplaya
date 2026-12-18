@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Извещения суда{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="phone">
+  <header class="bar">
+    <div class="bar-title">{% block heading %}Извещения суда{% endblock %}</div>
+    {% if me %}<div class="bar-user">{{ me.full_name }}</div>{% endif %}
+  </header>
+  <main class="screen">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="alert {{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if me and session.token %}
+  <nav class="tabs">
+    <a href="{{ url_for('feed') }}" class="{{ 'on' if request.endpoint == 'feed' }}">Лента</a>
+    {% if me.role == 'secretary' %}<a href="{{ url_for('hearing') }}" class="{{ 'on' if request.endpoint == 'hearing' }}">Извещение</a>{% endif %}
+    <a href="{{ url_for('devices') }}" class="{{ 'on' if request.endpoint == 'devices' }}">Устройства</a>
+    <a href="{{ url_for('settings') }}" class="{{ 'on' if request.endpoint == 'settings' }}">Настройки</a>
+  </nav>
+  {% endif %}
+</div>
+</body>
+</html>

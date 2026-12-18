@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block heading %}Лента извещений{% endblock %}
+{% block content %}
+{% if unavailable %}<div class="alert warn">Сервис уведомлений временно недоступен</div>{% endif %}
+{% if not items %}<p class="muted center">Пока нет уведомлений</p>{% endif %}
+{% for it in items %}
+<div class="card item cat-{{ it.category }}">
+  <div class="item-head"><span class="tag">{{ {'security': 'Безопасность', 'hearing': 'Заседание', 'news': 'Информация'}[it.category] }}</span>
+    <span class="muted small">{{ it.delivered_at | local }}</span></div>
+  <div class="item-title">{{ it.title }}</div>
+  <div>{{ it.text }}</div>
+</div>
+{% endfor %}
+{% endblock %}

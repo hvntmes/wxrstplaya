@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block heading %}Мои устройства{% endblock %}
+{% block content %}
+{% for d in items %}
+<div class="card device">
+  <div><div class="item-title">{{ d.name }}{% if d.current %} <span class="tag">это устройство</span>{% endif %}</div>
+  <div class="muted small">{{ d.platform }}, вход {{ d.created_at | local }}</div></div>
+</div>
+{% endfor %}
+<form method="post" action="{{ url_for('logout') }}"><button class="btn danger">Выйти на этом устройстве</button></form>
+<p class="muted small center">После выхода уведомления на это устройство не приходят</p>
+{% endblock %}

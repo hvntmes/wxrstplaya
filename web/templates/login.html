@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block heading %}Вход{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="logo">⚖</div>
+  <h1>Извещения суда</h1>
+  <p class="muted">Учебный стенд, Бузулукский районный суд</p>
+</div>
+<form method="post" class="card form">
+  <label>Номер телефона<input name="phone" type="tel" placeholder="+7 927 000-00-01" required></label>
+  <label>Пароль<input name="password" type="password" required></label>
+  <button class="btn primary">Войти</button>
+</form>
+<p class="muted small center">При входе с нового устройства потребуется код подтверждения</p>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block heading %}Эмулятор телефона{% endblock %}
+{% block content %}
+<p class="muted small">Страница учебного стенда. Показывает push-уведомления и SMS, которые получили бы устройства.</p>
+<div class="card">
+  <div class="item-title">Push-уведомления</div>
+  {% for p in push %}<div class="emu"><span class="muted small">{{ p.token[:14] }}… {{ p.at | local }}</span><br><b>{{ p.title }}</b><br>{{ p.body }}</div>{% else %}<p class="muted">Нет</p>{% endfor %}
+</div>
+<div class="card">
+  <div class="item-title">SMS</div>
+  {% for s in sms %}<div class="emu"><span class="muted small">{{ s.phone }} {{ s.at | local }}</span><br>{{ s.body }}</div>{% else %}<p class="muted">Нет</p>{% endfor %}
+</div>
+<form method="post" class="card form">
+  <label>Токен устройства<input name="token" value="{{ my_token }}"></label>
+  <div class="row2"><button class="btn" name="online" value="0">Нет сети</button><button class="btn" name="online" value="1">Сеть есть</button></div>
+</form>
+{% endblock %}

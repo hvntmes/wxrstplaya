@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block heading %}Извещение участнику{% endblock %}
+{% block content %}
+<form method="post" class="card form">
+  <input type="hidden" name="form_key" value="{{ form_key }}">
+  <label>Участник процесса
+    <select name="user_id">{% for u in participants %}<option value="{{ u.id }}" {% if values.user_id == u.id|string %}selected{% endif %}>{{ u.full_name }}</option>{% endfor %}</select>
+  </label>
+  <label>Номер дела<input name="case" placeholder="2-1234/2026" value="{{ values.case or '' }}"></label>
+  <div class="row2">
+    <label>Дата<input name="date" placeholder="15.01.2027" value="{{ values.date or '' }}"></label>
+    <label>Время<input name="time" placeholder="10:30" value="{{ values.time or '' }}"></label>
+  </div>
+  <label>Зал<input name="room" placeholder="3" value="{{ values.room or '' }}"></label>
+  <button class="btn primary">Отправить извещение</button>
+</form>
+{% endblock %}

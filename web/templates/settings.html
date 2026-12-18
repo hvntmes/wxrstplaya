@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block heading %}Настройки уведомлений{% endblock %}
+{% block content %}
+<form method="post" class="card form">
+  <label class="switch"><input type="checkbox" checked disabled> Уведомления безопасности</label>
+  <label class="switch"><input type="checkbox" checked disabled> Извещения о судебных заседаниях</label>
+  <label class="switch"><input type="checkbox" name="news" {% if prefs.news %}checked{% endif %}> Информация суда</label>
+  <p class="muted small">Уведомления безопасности и извещения о заседаниях отключить нельзя</p>
+  <button class="btn primary">Сохранить</button>
+</form>
+{% endblock %}
